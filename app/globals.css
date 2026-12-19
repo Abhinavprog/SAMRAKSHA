@@ -1,26 +1,289 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #F5F9FC;
+  --foreground: #17324D;
+  --ms-blue: #2563B8;
+  --ms-blue-hover: #1D4FA0;
+  --ms-cyan: #0891B2;
+  --ms-ice: #EAF4FC;
+  --ms-white: #FFFFFF;
+  --ms-mint: #DFF5EE;
+  --ms-bg: #F5F9FC;
+  --ms-navy: #17324D;
+  --ms-muted: #64748B;
+  --ms-border: #DCE7EF;
+  --ms-verified: #16A34A;
+  --ms-amber: #D97706;
+  --ms-error: #DC2626;
+  color-scheme: light;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-jakarta), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  background-color: #F5F9FC;
+  color: #17324D;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #F5F9FC;
+  color: #17324D;
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-jakarta), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* MediShield light-theme form controls */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="tel"],
+input[type="number"],
+input[type="date"],
+input[type="time"],
+textarea,
+select {
+  color: #17324D;
+  background-color: #FFFFFF;
+  -webkit-text-fill-color: #17324D;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #94A3B8;
+  opacity: 1;
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill,
+textarea:-webkit-autofill:hover,
+textarea:-webkit-autofill:focus {
+  -webkit-text-fill-color: #17324D !important;
+  -webkit-box-shadow: 0 0 0px 1000px #FFFFFF inset !important;
+  background-color: #FFFFFF !important;
+}
+
+/* MediShield reusable surface & interactive primitives */
+.ms-bg-canvas {
+  background-color: #F5F9FC;
+  background-image:
+    radial-gradient(circle at 12% 0%, rgba(234, 244, 252, 0.95) 0%, transparent 45%),
+    radial-gradient(circle at 88% 8%, rgba(223, 245, 238, 0.55) 0%, transparent 40%);
+}
+
+.ms-card {
+  background-color: #FFFFFF;
+  border: 1px solid #DCE7EF;
+  border-radius: 1rem;
+  box-shadow: 0 1px 3px rgba(23, 50, 77, 0.04), 0 8px 24px -12px rgba(23, 50, 77, 0.08);
+}
+
+.ms-card-interactive {
+  background-color: #FFFFFF;
+  border: 1px solid #DCE7EF;
+  border-radius: 1rem;
+  box-shadow: 0 1px 3px rgba(23, 50, 77, 0.04), 0 8px 24px -12px rgba(23, 50, 77, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.ms-card-interactive:hover {
+  transform: translateY(-2px);
+  border-color: #B7CEE3;
+  box-shadow: 0 6px 20px -6px rgba(37, 99, 184, 0.14), 0 2px 6px rgba(23, 50, 77, 0.04);
+}
+
+.ms-input {
+  background-color: #FFFFFF;
+  border: 1px solid #DCE7EF;
+  border-radius: 0.75rem;
+  color: #17324D;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ms-input:focus {
+  outline: none;
+  border-color: #2563B8;
+  box-shadow: 0 0 0 3px rgba(37, 99, 184, 0.14);
+}
+
+.ms-btn-primary {
+  background-color: #2563B8;
+  color: #FFFFFF;
+  border-radius: 0.75rem;
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(23, 50, 77, 0.08), 0 4px 12px -4px rgba(37, 99, 184, 0.35);
+  transition: background-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ms-btn-primary:hover:not(:disabled) {
+  background-color: #1D4FA0;
+  box-shadow: 0 4px 14px -3px rgba(37, 99, 184, 0.42);
+}
+
+.ms-btn-primary:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.ms-btn-primary:focus-visible {
+  outline: 2px solid #2563B8;
+  outline-offset: 2px;
+}
+
+.ms-btn-secondary {
+  background-color: #FFFFFF;
+  color: #17324D;
+  border: 1px solid #DCE7EF;
+  border-radius: 0.75rem;
+  font-weight: 600;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.ms-btn-secondary:hover:not(:disabled) {
+  background-color: #EAF4FC;
+  border-color: #B8D2E8;
+  color: #2563B8;
+}
+
+.ms-btn-secondary:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.ms-btn-secondary:focus-visible {
+  outline: 2px solid #2563B8;
+  outline-offset: 2px;
+}
+
+.ms-btn-primary:disabled,
+.ms-btn-secondary:disabled {
+  opacity: 0.55;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.ms-rx-sheet {
+  background-color: #FFFFFF;
+  border: 1px solid #DCE7EF;
+  border-top: 4px solid #2563B8;
+  border-radius: 1rem;
+  box-shadow: 0 2px 6px rgba(23, 50, 77, 0.04), 0 12px 28px -12px rgba(23, 50, 77, 0.09);
+}
+
+/* Refined non-focus hover for form controls */
+.ms-input:hover:not(:focus) {
+  border-color: #C3D4E3;
+}
+
+/* Cleaner headline line-breaking (progressive enhancement) */
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+/* Consistent, accessible keyboard focus ring across the UI */
+:where(a, button, input, select, textarea, summary):focus-visible {
+  outline: 2px solid #2563B8;
+  outline-offset: 2px;
+}
+
+/* Subtle clinical scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #C3D4E3 transparent;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #C3D4E3;
+  border-radius: 9999px;
+  border: 2px solid #F5F9FC;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: #A9C0D6;
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Existing animations preserved */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.25s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -24px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.25s ease-out forwards;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.animate-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
 }
